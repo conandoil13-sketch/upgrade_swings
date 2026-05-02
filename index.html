@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17120d" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>움모멘토 선물 강화게임</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-panel">
+        <header class="hero">
+          <p class="eyebrow">UMMMOMENTO PRESENT UPGRADE</p>
+          <h1>스윙스 앨범 선물 강화게임</h1>
+          <p class="hero-copy">
+            1강부터 6강까지 성공시키면 선물할 후보 3명을 뽑을 수 있어요.
+            실패하면 버티기도 하지만, 운이 없으면 0강으로 초기화됩니다.
+          </p>
+        </header>
+
+        <section class="status-grid">
+          <div class="album-card">
+            <div class="speech-bubble" id="speech-bubble">
+              움모멘토
+            </div>
+            <div class="album-frame">
+              <img id="album-image" src="" alt="현재 강화 대상 앨범" />
+              <div class="album-glow"></div>
+              <img
+                id="face-image"
+                class="face-image"
+                src="./assets/swings_face/swings_normal.webp"
+                alt="강화 결과 표정"
+              />
+            </div>
+            <div class="album-meta">
+              <p class="meta-label">현재 강화</p>
+              <p class="meta-value"><span id="current-level">1</span>강</p>
+              <p class="meta-sub" id="chance-text"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="control-panel">
+          <div class="progress-wrap">
+            <div class="progress-bar">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <p id="result-text" class="result-text">
+              6강까지 달리기 시작. 첫 강화 버튼을 눌러보세요.
+            </p>
+          </div>
+
+          <div class="button-row">
+            <button id="upgrade-button" class="primary-button">강화하기</button>
+            <button id="reset-button" class="secondary-button">처음부터 다시</button>
+          </div>
+        </section>
+
+        <section id="gift-section" class="gift-section hidden">
+          <div class="gift-header">
+            <p class="eyebrow">LEVEL 6 CLEAR</p>
+            <h2>선물할 대상을 골라주세요</h2>
+            <p id="gift-copy" class="gift-copy">
+              후보 3명 중 한 명에게 스윙스 앨범을 선물할 수 있어요.
+            </p>
+          </div>
+          <div id="candidate-list" class="candidate-list"></div>
+          <button id="reroll-button" class="ghost-button">후보 다시 뽑기</button>
+        </section>
+      </section>
+    </main>
+
+    <div id="upgrade-modal" class="upgrade-modal hidden" aria-hidden="true">
+      <div class="upgrade-modal__backdrop"></div>
+      <section class="upgrade-modal__panel" aria-label="강화 연출">
+        <p class="eyebrow">UPGRADE IN PROGRESS</p>
+        <h2>망치질 들어갑니다</h2>
+        <div id="modal-speech" class="upgrade-modal__speech">움모멘토</div>
+        <div class="upgrade-modal__stage">
+          <div class="upgrade-modal__album">
+            <img id="modal-album-image" src="" alt="강화 중인 앨범" />
+          </div>
+          <img
+            id="modal-hammer-image"
+            class="upgrade-modal__hammer"
+            src="./assets/swing_hammering/swings_wait.png"
+            alt="망치질 중인 스윙스"
+          />
+        </div>
+        <p class="upgrade-modal__text">강화 판정 중...</p>
+      </section>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
