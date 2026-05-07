@@ -154,6 +154,17 @@ h2 {
   color: var(--accent);
 }
 
+.attempt-pill {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 178, 63, 0.14);
+  color: var(--text-main);
+  font-family: "Do Hyeon", sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+
 .meta-sub {
   width: 100%;
   margin: 0;
@@ -466,6 +477,11 @@ h2 {
 
   .meta-value {
     font-size: clamp(2.4rem, 11vw, 3.4rem);
+  }
+
+  .attempt-pill {
+    font-size: 0.98rem;
+    padding: 7px 11px;
   }
 
   .meta-sub {

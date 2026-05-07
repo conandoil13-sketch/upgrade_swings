@@ -39,6 +39,7 @@ const state = {
   isAnimating: false,
   hammerIntervalId: null,
   soundTimeoutIds: [],
+  attempts: 0,
   finalCandidates: [],
 };
 
@@ -47,6 +48,7 @@ hammerSound.preload = "auto";
 
 const albumImage = document.querySelector("#album-image");
 const currentLevel = document.querySelector("#current-level");
+const attemptCount = document.querySelector("#attempt-count");
 const chanceText = document.querySelector("#chance-text");
 const progressFill = document.querySelector("#progress-fill");
 const resultText = document.querySelector("#result-text");
@@ -72,6 +74,7 @@ function updateAlbumView() {
   albumImage.src = albumSources[state.level - 1];
   albumImage.alt = `${state.level}강 앨범 이미지`;
   currentLevel.textContent = String(state.level);
+  attemptCount.textContent = String(state.attempts);
   progressFill.style.width = `${(state.level / 6) * 100}%`;
 
   if (state.level >= 6) {
@@ -167,7 +170,7 @@ function buildCandidateCards(candidates) {
     button.className = "pick-button";
     button.textContent = "이 사람에게 선물하기";
     button.addEventListener("click", () => {
-      giftCopy.textContent = `${candidate.name}에게 6강 앨범 선물 완료. 오늘의 갠소 대상 확정입니다.`;
+      giftCopy.textContent = `${state.attempts}트 만에 풀강 성공. ${candidate.name}에게 6강 앨범 선물 완료.`;
       candidateList.innerHTML = "";
       rerollButton.disabled = true;
     });
@@ -238,6 +241,7 @@ function setResultMessage(message, tone = "normal") {
 function resetGame(fullMessage = "다시 1강부터 시작합니다.") {
   state.level = 1;
   state.isAnimating = false;
+  state.attempts = 0;
   stopHammering();
   closeUpgradeModal();
   setFace("normal");
@@ -263,11 +267,11 @@ function finishUpgrade(resultKey) {
         state.level += 1;
         updateAlbumView();
         if (state.level >= 6) {
-          setResultMessage("6강 성공. 이제 선물할 대상을 고를 수 있어요.", "success");
+          setResultMessage(`${state.attempts}트 만에 6강 성공. 이제 선물할 대상을 고를 수 있어요.`, "success");
           upgradeButton.disabled = true;
           unlockGiftSelection();
         } else {
-          setResultMessage(`${state.level}강 성공. 다음 강화를 노려보세요.`, "success");
+          setResultMessage(`${state.attempts}트째에 ${state.level}강 성공. 다음 강화를 노려보세요.`, "success");
         }
         return;
       }
@@ -278,13 +282,13 @@ function finishUpgrade(resultKey) {
       updateAlbumView();
       setFace("fail");
       resetGiftSelection();
-      setResultMessage("강화가 터졌습니다. 0강급 리셋으로 1강부터 다시 시작해요.", "fail");
+      setResultMessage(`${state.attempts}트째에 강화가 터졌습니다. 1강부터 다시 시작해요.`, "fail");
       return;
     }
 
     setFace("fail");
     updateAlbumView();
-    setResultMessage(`강화 실패. ${state.level}강은 유지됐지만 분위기가 심상치 않아요.`, "fail");
+    setResultMessage(`${state.attempts}트째 강화 실패. ${state.level}강은 유지됐지만 분위기가 심상치 않아요.`, "fail");
   }, 420);
 }
 
@@ -294,11 +298,13 @@ function runUpgrade() {
   }
 
   state.isAnimating = true;
+  state.attempts += 1;
   upgradeButton.disabled = true;
   resetButton.disabled = true;
   randomSpeech();
   setFace("normal");
-  setResultMessage(`${state.level}강에서 망치질 시작. 제발 붙어라...`);
+  updateAlbumView();
+  setResultMessage(`${state.attempts}트째 도전. ${state.level}강에서 망치질 시작. 제발 붙어라...`);
   startHammering();
 
   window.setTimeout(() => {
